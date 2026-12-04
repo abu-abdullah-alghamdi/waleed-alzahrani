@@ -110,6 +110,13 @@ html { scroll-behavior: smooth; }
 @keyframes dcMarquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
 @media (prefers-reduced-motion: reduce) { .dc-marquee { animation-duration: 120s !important; } }
 
+/* ===== حركات الأقسام ===== */
+.mk { display: inline-block; overflow: hidden; vertical-align: top; padding: .25em .05em .45em; margin: -.25em -.05em -.45em; }
+.mk-i { display: inline-block; will-change: transform; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 /* عرض الإعلانات على الكمبيوتر: الفيديو الطولي في المنتصف */
 @media (min-width: 821px) { .slide video { left: 50%; right: auto; width: min(100%, calc(100vh * 9 / 16)); transform: translateX(-50%); } .slide::after { display: none; } }
 </style>
@@ -581,7 +588,7 @@ html { scroll-behavior: smooth; }
 </div>
 
 <!-- ===== عرض الإعلانات بطريقة تيك توك ===== -->
-<div id="feed" class="feed" role="dialog" aria-modal="true" aria-label="إعلاناتي" hidden>
+<div id="feed" class="feed" data-lenis-prevent role="dialog" aria-modal="true" aria-label="إعلاناتي" hidden>
 <div class="feed-track" id="feedTrack"></div>
 <div class="feed-top">
 <span class="feed-count" id="feedCount" dir="ltr">1 / 1</span>
@@ -802,6 +809,261 @@ html { scroll-behavior: smooth; }
   document.querySelectorAll('.open-feed').forEach(function (b) {
     b.addEventListener('click', function () { open(Number(b.getAttribute('data-i')) || 0); });
   });
+})();
+</script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script>
+// ===== حركات الأقسام مع النزول (GSAP + ScrollTrigger، وسكرول ناعم Lenis على الكمبيوتر) =====
+(function () {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  var deskRoot = document.querySelector('.v-desk');
+  var mobRoot = document.querySelector('.v-mob');
+
+  // ---------- أدوات ----------
+  // يلف كل كلمة في قناع، عشان تطلع من تحت (مع مساحة للنقاط والحروف النازلة)
+  function splitWords(el) {
+    if (!el || el.dataset.split) return [];
+    el.dataset.split = '1';
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function (w) {
+      return '<span class="mk"><span class="mk-i">' + w + '</span></span>';
+    }).join(' ');
+    return el.querySelectorAll('.mk-i');
+  }
+  function maskLine(el) {
+    if (!el || el.dataset.split) return null;
+    el.dataset.split = '1';
+    el.innerHTML = '<span class="mk mk-line"><span class="mk-i">' + el.innerHTML + '</span></span>';
+    return el.querySelector('.mk-i');
+  }
+  function isCircleBtn(el) {
+    var cs = getComputedStyle(el);
+    return cs.borderRadius.indexOf('50%') !== -1 && cs.backgroundColor === 'rgb(0, 0, 0)';
+  }
+
+  // نجهز تقسيم النصوص مرة وحدة للنسختين
+  [deskRoot, mobRoot].forEach(function (R) {
+    if (!R) return;
+    R.querySelectorAll('section[id$="top"] h1 > span').forEach(maskLine);
+    R.querySelectorAll('section[id$="clients"] h2, section[id$="ads"] h2, footer h2').forEach(splitWords);
+  });
+
+  function setup(R, desk) {
+    var $ = function (s) { return R.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(R.querySelectorAll(s)); };
+    var reverse = 'play none none reverse';
+
+    // ---------- الهيدر ----------
+    var header = $('header');
+    if (header) gsap.from(header, { y: -30, opacity: 0, duration: 0.9, ease: 'power3.out' });
+
+    // ---------- الهيرو ----------
+    var hero = $('section[id$="top"]');
+    if (hero) {
+      var lines = hero.querySelectorAll('h1 .mk-i');
+      var para = hero.querySelector('p');
+      var card = hero.querySelector('img');
+      var circles = Array.prototype.filter.call(hero.querySelectorAll('a, div[role="img"]'), isCircleBtn);
+      var socials = hero.querySelectorAll('a[href*="tiktok"], a[href*="instagram"], a[href*="snapchat"]');
+      var nums = Array.prototype.filter.call(hero.querySelectorAll('span'), function (s) { return /^\d+$/.test(s.textContent.trim()); });
+
+      var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.from(lines, { yPercent: 115, duration: 1.2, stagger: 0.14 }, 0.1);
+      if (card) tl.fromTo(card, { clipPath: 'inset(14% 14% 14% 14% round 60px)', scale: 0.92, opacity: 0 },
+        { clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out',
+          onComplete: function () { card.style.clipPath = 'none'; } }, 0.15);
+      if (para) tl.from(para, { y: 30, opacity: 0, duration: 1 }, 0.55);
+      tl.from(circles, { scale: 0, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'back.out(2)' }, 0.8);
+      tl.from(socials, { y: 16, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.9);
+      nums.forEach(function (n) {
+        var target = parseInt(n.textContent, 10), o = { v: 0 };
+        n.textContent = '0';
+        tl.to(o, { v: target, duration: 1.8, ease: 'power2.out', onUpdate: function () { n.textContent = Math.round(o.v); } }, 0.9);
+      });
+      var caps = nums.map(function (n) { return n.closest('div').parentElement.querySelector('p'); }).filter(Boolean);
+      if (caps.length) tl.from(caps, { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 1.1);
+
+      // مع النزول: الاسم يرتفع ويخفت، والكرت يتحرك أبطأ (عمق)
+      if (desk) {
+        gsap.to(hero.querySelector('h1'), { y: -90, opacity: 0.25, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        if (card) gsap.to(card, { yPercent: -6, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      }
+    }
+
+    // ---------- الشريط الأسود ----------
+    var about = $('section[id$="about"]');
+    if (about) {
+      var aImg = about.querySelector('img');
+      if (aImg) gsap.fromTo(aImg, { scale: 0.82, opacity: 0.3 }, { scale: 1, opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: about, start: 'top bottom', end: 'center center', scrub: true } });
+      about.querySelectorAll(':scope > svg').forEach(function (svg) {
+        var r = svg.getBoundingClientRect(), left = r.left + r.width / 2 < innerWidth / 2;
+        gsap.fromTo(svg, { x: left ? -120 : 120, rotate: left ? -120 : 120, opacity: 0 },
+          { x: 0, rotate: 0, opacity: 1, ease: 'none',
+            scrollTrigger: { trigger: about, start: 'top 85%', end: 'center center', scrub: true } });
+      });
+    }
+
+    // ---------- الكلام المتحرك: يتسارع مع النزول ويعكس اتجاهه لما تطلع ----------
+    $$('.dc-marquee').forEach(function (el) {
+      var anim = el.getAnimations ? el.getAnimations()[0] : null;
+      if (!anim) return;
+      var st = { rate: 1 };
+      var apply = function () { anim.playbackRate = st.rate; };
+      ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: function (self) {
+        var v = self.getVelocity();
+        var dir = v < 0 ? -1 : 1;
+        st.rate = dir * Math.min(1 + Math.abs(v) / 180, 7);
+        apply();
+        gsap.to(st, { rate: dir, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: apply });
+      } });
+    });
+
+    // ---------- شغلي ----------
+    var port = $('section[id$="portfolio"]');
+    if (port) {
+      var imgs = Array.prototype.slice.call(port.querySelectorAll('img'));
+      imgs.forEach(function (img, i) {
+        gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)', y: 70 },
+          { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.2, ease: 'power4.out', delay: (i % (desk ? 3 : 2)) * 0.08,
+            onComplete: function () { img.style.clipPath = 'none'; },
+            scrollTrigger: { trigger: img, start: 'top 95%', toggleActions: reverse } });
+      });
+      if (desk) {
+        var speeds = [-7, 3, -12];
+        imgs.forEach(function (img, i) {
+          gsap.to(img, { yPercent: speeds[i % 3], ease: 'none',
+            scrollTrigger: { trigger: port, start: 'top bottom', end: 'bottom top', scrub: true } });
+        });
+      }
+      var yellow = imgs[imgs.length - 1];
+      if (yellow) gsap.fromTo(yellow, { rotate: -4 }, { rotate: 0, ease: 'none',
+        scrollTrigger: { trigger: yellow, start: 'top bottom', end: 'center center', scrub: true } });
+    }
+
+    // ---------- اشتغلت معهم ----------
+    var clients = $('section[id$="clients"]');
+    if (clients) {
+      gsap.from(clients.querySelectorAll('h2 .mk-i'), { yPercent: 115, duration: 1.1, stagger: 0.12, ease: 'power4.out',
+        scrollTrigger: { trigger: clients, start: 'top 80%', toggleActions: reverse } });
+      gsap.from(clients.querySelector('p'), { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: clients, start: 'top 75%', toggleActions: reverse } });
+      var logos = clients.querySelectorAll('img');
+      gsap.from(logos, { opacity: 0, y: 28, filter: 'blur(12px)', duration: 0.9, stagger: 0.07, ease: 'power3.out',
+        scrollTrigger: { trigger: logos[0] ? logos[0].closest('div').parentElement : clients, start: 'top 85%', toggleActions: reverse } });
+    }
+
+    // ---------- إعلاناتي: الكروت تنفرد مثل مجموعة جوالات ----------
+    var ads = $('section[id$="ads"]');
+    if (ads) {
+      gsap.from(ads.querySelectorAll('h2 .mk-i'), { yPercent: 115, duration: 1.1, ease: 'power4.out',
+        scrollTrigger: { trigger: ads, start: 'top 80%', toggleActions: reverse } });
+      gsap.from(ads.querySelector('p'), { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: ads, start: 'top 75%', toggleActions: reverse } });
+      var thumbs = Array.prototype.slice.call(ads.querySelectorAll('.thumb'));
+      if (thumbs.length) {
+        var cols = desk ? 6 : 3, c = (cols - 1) / 2, w = thumbs[0].getBoundingClientRect().width || 100;
+        thumbs.forEach(function (t, i) {
+          var col = i % cols, off = c - col;
+          gsap.fromTo(t, { x: -off * w * (desk ? 0.75 : 0.55), y: desk ? 120 : 70, rotate: off * (desk ? 6 : 7), opacity: 0.2 },
+            { x: 0, y: 0, rotate: 0, opacity: 1, ease: 'power2.out',
+              scrollTrigger: { trigger: t.parentElement, start: 'top 95%', end: desk ? 'top 40%' : 'top 55%', scrub: 0.6 } });
+        });
+      }
+      var more = ads.querySelector('button.open-feed:not(.thumb)');
+      if (more) gsap.from(more, { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: more, start: 'top 95%', toggleActions: reverse } });
+    }
+
+    // ---------- خدماتي: الرقم ثم العنوان ثم الخط ينرسم ----------
+    var services = $('section[id$="services"]');
+    if (services) {
+      services.querySelectorAll(':scope > div:not([aria-hidden]) > div').forEach(function (row) {
+        if (row.children.length < 3) return;
+        var num = row.children[0], body = row.children[1], btn = row.lastElementChild;
+        var cs = getComputedStyle(row);
+        var line = row.querySelector(':scope > .draw-line');
+        if (!line) {
+          line = document.createElement('span');
+          line.className = 'draw-line';
+          line.style.cssText = 'position:absolute;left:0;right:0;bottom:-' + cs.borderBottomWidth + ';height:' + cs.borderBottomWidth + ';background:' + cs.borderBottomColor + ';transform-origin:right center';
+          row.style.position = 'relative';
+          row.style.borderBottomColor = 'transparent';
+          row.appendChild(line);
+        }
+        var t = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%', toggleActions: reverse }, defaults: { ease: 'power3.out' } });
+        t.from(num, { y: 24, opacity: 0, duration: 0.6 })
+         .from(body.children[0], { x: 80, opacity: 0, duration: 0.9 }, 0.1)
+         .from(body.children[1], { y: 14, opacity: 0, duration: 0.7 }, 0.3)
+         .from(btn, { x: -40, opacity: 0, duration: 0.7 }, 0.3)
+         .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0.2);
+      });
+    }
+
+    // ---------- تواصل معي ----------
+    var footer = $('footer');
+    if (footer) {
+      var h2 = footer.querySelector('h2');
+      var cardBox = h2 ? h2.parentElement : null;
+      if (cardBox) {
+        var radius = getComputedStyle(cardBox).borderTopLeftRadius;
+        gsap.fromTo(cardBox, { y: 110, opacity: 0, borderRadius: '0px', scale: 0.96 },
+          { y: 0, opacity: 1, borderRadius: radius, scale: 1, ease: 'none',
+            scrollTrigger: { trigger: cardBox, start: 'top 100%', end: 'top 62%', scrub: 0.5 } });
+        gsap.from(h2.querySelectorAll('.mk-i'), { yPercent: 115, duration: 1, stagger: 0.1, ease: 'power4.out',
+          scrollTrigger: { trigger: cardBox, start: 'top 70%', toggleActions: reverse } });
+        gsap.from(cardBox.querySelectorAll('a'), { y: 26, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+          scrollTrigger: { trigger: cardBox, start: 'top 65%', toggleActions: reverse } });
+      }
+      // «الوليــد» الكبيرة: الحروف ترتفع مع آخر نزلة
+      var big = footer.lastElementChild;
+      var word = big ? big.firstElementChild : null;
+      if (word) gsap.fromTo(word, { yPercent: 100 }, { yPercent: 0, ease: 'none',
+        scrollTrigger: { trigger: big, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    }
+  }
+
+  // ---------- تشغيل حسب الجهاز ----------
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', function () {
+    setup(deskRoot, true);
+    var lenis = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      lenis.on('scroll', ScrollTrigger.update);
+      var raf = function (t) { lenis.raf(t * 1000); };
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+      var onAnchor = function (e) {
+        var a = e.target.closest('a[href^="#"]');
+        if (!a || !deskRoot.contains(a)) return;
+        var el = document.querySelector(a.getAttribute('href'));
+        if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: 0, duration: 1.4 }); }
+      };
+      document.addEventListener('click', onAnchor);
+      // عرض الإعلانات: نوقف السكرول الناعم وهو مفتوح
+      var feed = document.getElementById('feed');
+      var mo = feed ? new MutationObserver(function () { feed.hidden ? lenis.start() : lenis.stop(); }) : null;
+      if (mo) mo.observe(feed, { attributes: true, attributeFilter: ['hidden'] });
+      return function () {
+        gsap.ticker.remove(raf); document.removeEventListener('click', onAnchor);
+        if (mo) mo.disconnect(); lenis.destroy();
+      };
+    }
+  });
+  mm.add('(max-width: 820px) and (prefers-reduced-motion: no-preference)', function () {
+    setup(mobRoot, false);
+  });
+
+  // نعيد الحساب بعد تحميل الخطوط والصور
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
 </script>
 </body>
