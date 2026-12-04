@@ -3,6 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // معلومات الزيارة: نسخة الموقع، والتطبيق اللي انفتح منه الرابط (تيك توك، انستقرام، سناب...)
+  (function () {
+    var ua = navigator.userAgent || '';
+    var app = /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'tiktok'
+      : /Instagram/i.test(ua) ? 'instagram'
+      : /Snapchat/i.test(ua) ? 'snapchat'
+      : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook'
+      : /Twitter/i.test(ua) ? 'x'
+      : /WhatsApp/i.test(ua) ? 'whatsapp'
+      : /LinkedInApp/i.test(ua) ? 'linkedin'
+      : /wv|WebView/i.test(ua) ? 'other_app' : 'browser';
+    dataLayer.push({
+      site_version: window.matchMedia('(max-width: 820px)').matches ? 'mobile' : 'desktop',
+      in_app_browser: app,
+      device_type: /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop',
+      page_language: 'ar'
+    });
+  })();
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-54R6C96B');
+</script>
+<!-- End Google Tag Manager -->
 <title>الوليد الزهراني | مصوّر إعلاني</title>
 <meta name="description" content="الوليد الزهراني، مصوّر إعلاني يشتغل مع البراندات: حملات إعلانية، تصوير منتجات، فيديو إعلاني ومحتوى البراند">
 <meta name="theme-color" content="#f7f6f2">
@@ -84,6 +110,9 @@ html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54R6C96B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <!-- ===================== نسخة الكمبيوتر ===================== -->
 <div class="v-desk">
 <div dir="rtl" style="width: 100%; overflow: hidden; background: #f7f6f2; color: #000; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; --u: min(0.0520833vw, 1px)">
@@ -575,6 +604,75 @@ html { scroll-behavior: smooth; }
 </div>
 
 <script>
+// ===== قياس الزوار (Google Tag Manager / GA4) =====
+// كل حدث ينرسل إلى dataLayer باسم واضح، وGTM يحوّله لـ GA4.
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  var dl = window.dataLayer;
+  function track(event, params) {
+    var o = { event: event };
+    if (params) for (var k in params) o[k] = params[k];
+    dl.push(o);
+  }
+  window.trackEvent = track;
+
+  function sectionOf(el) {
+    var s = el.closest('section[id], footer[id], header');
+    if (!s) return el.closest('#feed') ? 'ads_viewer' : 'other';
+    return (s.id || s.tagName.toLowerCase()).replace(/^d-/, '');
+  }
+  function version() { return window.matchMedia('(max-width: 820px)').matches ? 'mobile' : 'desktop'; }
+
+  // --- النقرات: واتساب، اتصال، حسابات التواصل، روابط القائمة، روابط خارجية
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a, button');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.getAttribute('aria-label') || a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+    var where = sectionOf(a);
+    if (href.indexOf('https://wa.me') === 0) {
+      track('contact_whatsapp', { link_text: label, click_location: where, site_version: version() });
+    } else if (href.indexOf('tel:') === 0) {
+      track('contact_call', { link_text: label, click_location: where, site_version: version() });
+    } else if (/tiktok\.com|instagram\.com|snapchat\.com/.test(href)) {
+      var platform = /tiktok/.test(href) ? 'tiktok' : /instagram/.test(href) ? 'instagram' : 'snapchat';
+      track('social_click', { social_platform: platform, link_url: href, click_location: where });
+    } else if (href.charAt(0) === '#') {
+      track('nav_click', { link_text: label, nav_target: href.replace(/^#d-/, '#'), click_location: where });
+    } else if (/^https?:/.test(href) && href.indexOf(location.host) === -1) {
+      track('outbound_click', { link_url: href, link_text: label, click_location: where });
+    } else if (a.id === 'menuBtn') {
+      track('menu_toggle', { menu_state: a.getAttribute('aria-expanded') === 'true' ? 'close' : 'open' });
+    }
+  }, true);
+
+  // --- مشاهدة الأقسام (مرة وحدة لكل قسم)
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = (en.target.id || 'section').replace(/^d-/, '');
+        if (seen[id]) return; seen[id] = 1;
+        track('section_view', { section_name: id, site_version: version() });
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('section[id], footer[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  // --- عمق التمرير 25 / 50 / 75 / 90 %
+  var marks = [25, 50, 75, 90], hit = {};
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h <= 0) return;
+    var p = Math.round(scrollY / h * 100);
+    marks.forEach(function (m) { if (p >= m && !hit[m]) { hit[m] = 1; track('scroll_depth', { percent_scrolled: m }); } });
+  }, { passive: true });
+})();
+
+</script>
+<script>
 // زر القائمة في الجوال
 (function () {
   var btn = document.getElementById('menuBtn'), menu = document.getElementById('menu'),
@@ -599,6 +697,8 @@ html { scroll-behavior: smooth; }
       count = document.getElementById('feedCount'), hint = document.getElementById('feedHint'),
       muteBtn = document.getElementById('feedMute');
   var slides = [], vids = [], active = 0, start = 0, muted = true, swiped = false, timers = [], raf = 0;
+  var T = function (ev, p) { if (window.trackEvent) window.trackEvent(ev, p); };
+  var viewed = {}, openedAt = 0, progress = {};
 
   ADS.forEach(function (src, i) {
     var s = document.createElement('div'); s.className = 'slide';
@@ -607,11 +707,19 @@ html { scroll-behavior: smooth; }
     v.setAttribute('aria-label', 'الإعلان ' + (i + 1));
     v.addEventListener('playing', function () { s.classList.add('ready'); s.classList.remove('is-paused'); });
     v.addEventListener('loadeddata', function () { s.classList.add('ready'); });
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration || i !== active) return;
+      var p = v.currentTime / v.duration * 100; progress[i] = progress[i] || {};
+      [25, 50, 75, 95].forEach(function (m) {
+        if (p >= m && !progress[i][m]) { progress[i][m] = 1; T('ad_video_progress', { ad_index: i + 1, video_percent: m === 95 ? 100 : m, video_url: ADS[i] }); }
+      });
+    });
+    v.addEventListener('error', function () { T('ad_video_error', { ad_index: i + 1, video_url: ADS[i] }); });
     s.appendChild(v);
     s.insertAdjacentHTML('beforeend', '<span class="spin"></span><span class="paused"><svg viewBox="0 0 40 40"><path d="M8 4L36 20L8 36Z"/></svg></span>');
     // ضغطة على الإعلان: إيقاف مؤقت / تشغيل
     s.addEventListener('click', function () {
-      if (v.paused) { play(v); } else { v.pause(); s.classList.add('is-paused'); }
+      if (v.paused) { play(v); T('ad_video_resume', { ad_index: i + 1 }); } else { v.pause(); s.classList.add('is-paused'); T('ad_video_pause', { ad_index: i + 1 }); }
     });
     track.appendChild(s); slides.push(s); vids.push(v);
   });
@@ -619,6 +727,9 @@ html { scroll-behavior: smooth; }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function load(i) { var v = vids[i]; if (v && !v.getAttribute('src')) { v.src = ADS[i]; v.preload = 'auto'; } }
   function activate(i) {
+    if (i !== active || !viewed[i]) {
+      if (!viewed[i]) { viewed[i] = 1; T('ad_view', { ad_index: i + 1, video_url: ADS[i], ads_total: N }); }
+    }
     active = i; count.textContent = (i + 1) + ' / ' + N;
     load(i); load(i + 1); load(i - 1);
     vids.forEach(function (v, k) {
@@ -630,6 +741,8 @@ html { scroll-behavior: smooth; }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
   function open(i) {
+    viewed = {}; openedAt = Date.now();
+    T('ad_viewer_open', { ad_index: i + 1, ads_total: N, site_version: window.matchMedia('(max-width: 820px)').matches ? 'mobile' : 'desktop' });
     start = i; feed.hidden = false;
     document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
     track.scrollTop = i * track.clientHeight;
@@ -643,6 +756,7 @@ html { scroll-behavior: smooth; }
   }
   function close(fromHistory) {
     if (feed.hidden) return;
+    T('ad_viewer_close', { ads_viewed: Object.keys(viewed).length, last_ad_index: active + 1, seconds_open: Math.round((Date.now() - openedAt) / 1000) });
     vids.forEach(function (v) { v.pause(); });
     feed.hidden = true; clearTimers(); showHint(false);
     document.documentElement.style.overflow = ''; document.body.style.overflow = '';
@@ -656,7 +770,7 @@ html { scroll-behavior: smooth; }
       var h = track.clientHeight || 1;
       var i = Math.max(0, Math.min(N - 1, Math.round(track.scrollTop / h)));
       if (Math.abs(track.scrollTop - start * h) > 12) { swiped = true; showHint(false); }
-      if (i !== active) activate(i);
+      if (i !== active) { T('ad_swipe', { from_ad: active + 1, to_ad: i + 1, direction: i > active ? 'next' : 'previous' }); activate(i); }
     });
   }, { passive: true });
 
@@ -664,6 +778,7 @@ html { scroll-behavior: smooth; }
     e.stopPropagation(); muted = !muted; vids[active].muted = muted; if (!muted) play(vids[active]);
     muteBtn.querySelector('.ic-muted').hidden = !muted; muteBtn.querySelector('.ic-sound').hidden = muted;
     muteBtn.setAttribute('aria-label', muted ? 'شغّل الصوت' : 'اكتم الصوت');
+    T('ad_sound_toggle', { sound: muted ? 'off' : 'on', ad_index: active + 1 });
   });
   document.getElementById('feedClose').addEventListener('click', function () { close(false); });
   document.getElementById('feedCta').addEventListener('click', function () { close(false); });
