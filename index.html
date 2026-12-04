@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Google Tag Manager -->
+<!-- Google Analytics 4 (gtag.js) + Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XQY2R74LP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -19,12 +20,16 @@
       : /WhatsApp/i.test(ua) ? 'whatsapp'
       : /LinkedInApp/i.test(ua) ? 'linkedin'
       : /wv|WebView/i.test(ua) ? 'other_app' : 'browser';
-    dataLayer.push({
+    var ctx = {
       site_version: window.matchMedia('(max-width: 820px)').matches ? 'mobile' : 'desktop',
       in_app_browser: app,
       device_type: /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop',
       page_language: 'ar'
-    });
+    };
+    window.__visit = ctx;
+    dataLayer.push(ctx);
+    // Google Analytics 4 مباشرة (مصدر البيانات: موقعي)
+    gtag('config', 'G-4XQY2R74LP', ctx);
   })();
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-54R6C96B');
 </script>
@@ -610,9 +615,12 @@ html { scroll-behavior: smooth; }
   window.dataLayer = window.dataLayer || [];
   var dl = window.dataLayer;
   function track(event, params) {
-    var o = { event: event };
-    if (params) for (var k in params) o[k] = params[k];
-    dl.push(o);
+    var o = { event: event }, g = {};
+    var v = window.__visit || {};
+    for (var c in v) g[c] = v[c];
+    if (params) for (var k in params) { o[k] = params[k]; g[k] = params[k]; }
+    dl.push(o);                                        // Google Tag Manager
+    if (typeof window.gtag === 'function') window.gtag('event', event, g);   // Google Analytics 4
   }
   window.trackEvent = track;
 
