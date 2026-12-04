@@ -111,7 +111,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .dc-marquee { animation-duration: 120s !important; } }
 
 /* عرض الإعلانات على الكمبيوتر: الفيديو الطولي في المنتصف */
-@media (min-width: 821px) { .slide video { left: 50%; width: min(100%, calc(100vh * 9 / 16)); transform: translateX(-50%); } .slide::after { display: none; } }
+@media (min-width: 821px) { .slide video { left: 50%; right: auto; width: min(100%, calc(100vh * 9 / 16)); transform: translateX(-50%); } .slide::after { display: none; } }
 </style>
 </head>
 <body>
