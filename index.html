@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوليد الزهراني | مصوّر إعلاني</title>
+<meta name="description" content="الوليد الزهراني، مصوّر إعلاني يشتغل مع البراندات: حملات إعلانية، تصوير منتجات، فيديو إعلاني ومحتوى البراند">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- صورة المشاركة في واتساب وباقي التطبيقات -->
+<meta property="og:url" content="https://waleed-alzahrani.sa/">
+<link rel="canonical" href="https://waleed-alzahrani.sa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="الوليد الزهراني | مصوّر إعلاني">
+<meta property="og:description" content="إعلانات تشدّ العين للبراندات">
+<meta property="og:image" content="https://waleed-alzahrani.sa/og-alwaleed.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="الوليد الزهراني على خلفية برتقالية">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="الوليد الزهراني | مصوّر إعلاني">
+<meta name="twitter:description" content="إعلانات تشدّ العين للبراندات">
+<meta name="twitter:image" content="https://waleed-alzahrani.sa/og-alwaleed.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:slnt,wght@-11..11,200..1000&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --u: min(0.25641vw, 1.6px); }
+html, body { margin: 0; background: #f7f6f2; }
+body { color: #000; font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+a { color: #000; text-decoration: none; }
+a:hover { color: #555; }
+img { display: block; }
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+/* نسختين في صفحة وحدة: الكمبيوتر فوق 820px، والجوال تحتها */
+.v-desk { display: block; }
+.v-mob { display: none; }
+@media (max-width: 820px) { .v-desk { display: none; } .v-mob { display: block; } }
+.page { position: relative; width: calc(var(--u) * 390); margin: 0 auto; }
+.hero-wrap { display: flex; flex-direction: column; min-height: 100vh; min-height: 100lvh; }
+.site-header { padding-top: max(calc(var(--u) * 12), env(safe-area-inset-top)) !important; }
+.v-mob footer { padding-bottom: env(safe-area-inset-bottom); }
+/* ===== عرض الإعلانات (تيك توك) ===== */
+.feed { position: fixed; inset: 0; z-index: 100; background: #000; color: #f7f6f2; }
+.feed[hidden] { display: none !important; }
+.feed-track { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.feed-track::-webkit-scrollbar { display: none; }
+.slide { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: #000; }
+.slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide .spin { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid rgba(255,255,255,.25); border-top-color: #f7a93b; border-radius: 50%; animation: fSpin .8s linear infinite; }
+.slide.ready .spin { display: none; }
+.slide .paused { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; pointer-events: none; }
+.slide.is-paused .paused { display: flex; }
+.slide .paused svg { width: 28px; height: 28px; margin-left: 4px; fill: #fff; }
+.slide::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0)); pointer-events: none; }
+.feed-top { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; z-index: 2; }
+.feed-count { padding: 6px 12px; border-radius: 16px; background: rgba(0,0,0,.45); font-size: 13px; line-height: 18px; }
+.feed-btns { display: flex; gap: 10px; pointer-events: auto; }
+.feed-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.feed-btn svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.feed-btn svg[hidden] { display: none; }
+.feed-hint { position: absolute; left: 50%; top: max(72px, calc(env(safe-area-inset-top) + 58px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 16px; border-radius: 22px; background: rgba(247,246,242,.96); color: #000; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; line-height: 20px; font-weight: 500; z-index: 3; pointer-events: none; animation: fHintIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.feed-hint[hidden] { display: none; }
+.feed-hint-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center; }
+.feed-hint-ic svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: fSwipe 1.2s ease-in-out infinite; }
+.feed-bottom { position: absolute; left: 16px; right: 16px; bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px)); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; z-index: 2; pointer-events: none; }
+.feed-who { display: flex; align-items: center; gap: 10px; }
+.feed-who img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #f7a93b; }
+.feed-name { margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: 16px; line-height: 22px; }
+.feed-role { margin: 0; font-size: 12px; line-height: 18px; color: #c9c6bf; }
+.feed-cta { flex: none; height: 40px; padding: 0 18px; border-radius: 20px; background: #f7a93b; color: #000 !important; display: flex; align-items: center; font-size: 14px; pointer-events: auto; }
+@keyframes fHintIn { from { opacity: 0; transform: translate(-50%, -14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes fSwipe { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@keyframes fSpin { to { transform: rotate(360deg); } }
+
+@keyframes dcMarquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) { .dc-marquee { animation-duration: 120s !important; } }
+
+/* عرض الإعلانات على الكمبيوتر: الفيديو الطولي في المنتصف */
+@media (min-width: 821px) { .slide video { left: 50%; width: min(100%, calc(100vh * 9 / 16)); transform: translateX(-50%); } .slide::after { display: none; } }
+</style>
+</head>
+<body>
+<!-- ===================== نسخة الكمبيوتر ===================== -->
+<div class="v-desk">
+<div dir="rtl" style="width: 100%; overflow: hidden; background: #f7f6f2; color: #000; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; --u: min(0.0520833vw, 1px)">
+<div style="position: relative; width: calc(var(--u)*1920); margin: 0 auto">
+
+<!-- ================= HEADER ================= -->
+<header style="position: relative; z-index: 5; margin: 0 calc(var(--u)*40); padding-top: calc(var(--u)*40)">
+<div style="height: calc(var(--u)*90); display: flex; align-items: center; justify-content: space-between; border-top: 2px solid #eceae5; border-bottom: 2px solid #eceae5">
+<a href="#d-top" aria-label="الشعار — الرئيسية" style="display: block; width: calc(var(--u)*96); height: calc(var(--u)*48)">
+<svg viewBox="0 0 96 48" aria-hidden="true" style="display: block; width: calc(var(--u)*96); height: calc(var(--u)*48)"><path d="M0 0A24 24 0 0 1 0 48Z" fill="#000"></path><path d="M24 0A24 24 0 0 1 24 48Z" fill="#000"></path><circle cx="72" cy="24" r="24" fill="#000"></circle></svg>
+</a>
+<nav aria-label="القائمة الرئيسية" style="display: flex; align-items: center; gap: calc(var(--u)*56); font-size: calc(var(--u)*24); line-height: calc(var(--u)*36)">
+<a href="#d-top">الرئيسية</a>
+<a href="#d-about">مين أنا</a>
+<a href="#d-portfolio">شغلي</a>
+<a href="#d-ads">إعلاناتي</a>
+<a href="#d-services">خدماتي</a>
+</nav>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="height: calc(var(--u)*60); padding: 0 calc(var(--u)*32); border-radius: calc(var(--u)*30); background: #000; color: #f7f6f2; display: flex; align-items: center; font-size: calc(var(--u)*24)">تواصل معي</a>
+</div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="d-top" aria-label="الوليد الزهراني" style="position: relative; height: calc(var(--u)*1070)">
+<img src="assets/hero.webp" alt="الوليد الزهراني بالأبيض والأسود على خلفية برتقالية" style="position: absolute; left: calc(var(--u)*38); top: calc(var(--u)*100); width: calc(var(--u)*919); height: calc(var(--u)*962); filter: drop-shadow(0 calc(var(--u)*40) calc(var(--u)*46) rgba(226, 160, 70, 0.28))">
+<a href="#d-portfolio" aria-label="شوف شغلي" style="position: absolute; left: calc(var(--u)*40); top: calc(var(--u)*101); width: calc(var(--u)*114); height: calc(var(--u)*114); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 64 64" aria-hidden="true" style="width: calc(var(--u)*58); height: calc(var(--u)*58)" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22C6 19.8 7.8 18 10 18H19L24 11H40L45 18H54C56.2 18 58 19.8 58 22V49C58 51.2 56.2 53 54 53H10C7.8 53 6 51.2 6 49Z"></path><circle cx="32" cy="35" r="11"></circle><path d="M49 26H51"></path></svg>
+</a>
+<div role="img" aria-label="أيقونة حملات إعلانية" style="position: absolute; left: calc(var(--u)*837); top: calc(var(--u)*705); width: calc(var(--u)*108); height: calc(var(--u)*108); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: calc(var(--u)*52); height: calc(var(--u)*52)" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26V38H18L40 50V14L18 26Z"></path><path d="M18 38L22 52H29L26 39"></path><path d="M47 25C49.5 27 50.5 29.5 50.5 32S49.5 37 47 39"></path><path d="M53 19C57 22.5 59 27 59 32S57 41.5 53 45"></path></svg></div>
+<div role="img" aria-label="أيقونة تصوير فيديو إعلاني" style="position: absolute; left: calc(var(--u)*837); top: calc(var(--u)*823); width: calc(var(--u)*108); height: calc(var(--u)*108); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: calc(var(--u)*52); height: calc(var(--u)*52)" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26H56V54H8Z"></path><path d="M8 26L6 14L52 6L54 18"></path><path d="M18 12L23 22M30 10L35 20M42 8L47 18"></path><path d="M27 33V47L39 40Z"></path></svg></div>
+<a href="#d-about" aria-label="اعرف عني أكثر" style="position: absolute; left: calc(var(--u)*837); top: calc(var(--u)*941); width: calc(var(--u)*108); height: calc(var(--u)*108); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*40); height: calc(var(--u)*40)" fill="none" stroke="#fff" stroke-width="3"><path d="M36 36L5 5M5 30V5H30"></path></svg>
+</a>
+
+<h1 style="position: absolute; left: calc(var(--u)*1000); right: calc(var(--u)*40); top: calc(var(--u)*56); margin: 0; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*205); line-height: calc(var(--u)*224); letter-spacing: 0">
+<span style="display: block; text-align: right">الوليــد</span>
+<span style="display: block; text-align: right">الزهراني</span>
+</h1>
+<p style="position: absolute; right: calc(var(--u)*40); width: calc(var(--u)*880); top: calc(var(--u)*594); margin: 0; text-align: right; font-size: calc(var(--u)*32); line-height: calc(var(--u)*44)">هلا والله! أنا الوليد، مصوّر إعلاني أشتغل مع البراندات<br>أطلّع منتجك وقصتك بصورة تلفت العين وتعلق بالبال،<br>وتخلّي جمهورك يوقف عندها ويتفاعل</p>
+
+<div style="position: absolute; right: calc(var(--u)*40); top: calc(var(--u)*750); display: flex; gap: calc(var(--u)*16)">
+<a href="https://www.tiktok.com/@w2dz" target="_blank" rel="noopener" aria-label="تيك توك" style="width: calc(var(--u)*70); height: calc(var(--u)*70); border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" aria-hidden="true" style="width: calc(var(--u)*38); height: calc(var(--u)*38)" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 7V30.5A7.5 7.5 0 1 1 19.5 23"></path><path d="M27 7C27.8 12.5 31.5 16 37 16.5"></path></svg></a>
+<a href="https://www.instagram.com/w2dz.z" target="_blank" rel="noopener" aria-label="انستقرام" style="width: calc(var(--u)*70); height: calc(var(--u)*70); border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" aria-hidden="true" style="width: calc(var(--u)*38); height: calc(var(--u)*38)" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="10"></rect><circle cx="24" cy="24" r="7.5"></circle><circle cx="33.5" cy="14.5" r="1.8" fill="#000" stroke="none"></circle></svg></a>
+<a href="https://snapchat.com/t/XSzmyDr5" target="_blank" rel="noopener" aria-label="سناب شات" style="width: calc(var(--u)*70); height: calc(var(--u)*70); border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" aria-hidden="true" style="width: calc(var(--u)*38); height: calc(var(--u)*38)" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7C17 7 13.5 12 13.5 17.5V22L10.5 23C9.5 23.5 9.5 24.5 10.5 25L13.5 26C12.5 30 9.5 33 5.5 34C6.5 35.5 8.5 36 10.5 36.5L11.5 39.5L15.5 39C17.5 40 19.5 42 24 42S30.5 40 32.5 39L36.5 39.5L37.5 36.5C39.5 36 41.5 35.5 42.5 34C38.5 33 35.5 30 34.5 26L37.5 25C38.5 24.5 38.5 23.5 37.5 23L34.5 22V17.5C34.5 12 31 7 24 7Z"></path></svg></a>
+</div>
+<div style="position: absolute; left: calc(var(--u)*1000); width: calc(var(--u)*618); top: calc(var(--u)*784); height: calc(var(--u)*2); background: #e6e3dd"></div>
+
+<div style="position: absolute; right: calc(var(--u)*40); width: calc(var(--u)*400); top: calc(var(--u)*878); text-align: right">
+<div style="display: flex; justify-content: flex-start; align-items: flex-start; gap: calc(var(--u)*4); font-family: Cairo, sans-serif; font-weight: 900; font-size: calc(var(--u)*118); line-height: calc(var(--u)*118); font-variation-settings: 'slnt' 11">
+<span style="font-size: calc(var(--u)*58); line-height: calc(var(--u)*70)">+</span><span>250</span><span style="font-size: calc(var(--u)*62); align-self: flex-end; line-height: calc(var(--u)*92); margin-right: calc(var(--u)*12)">ألف</span>
+</div>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*24); line-height: calc(var(--u)*34)">مشاهدة لحملات وصلت لناس كثير<br>وتركت أثر ما ينتسى</p>
+</div>
+<div style="position: absolute; left: calc(var(--u)*1000); width: calc(var(--u)*400); top: calc(var(--u)*878); text-align: right">
+<div style="display: flex; justify-content: flex-start; align-items: flex-start; gap: calc(var(--u)*4); font-family: Cairo, sans-serif; font-weight: 900; font-size: calc(var(--u)*118); line-height: calc(var(--u)*118); font-variation-settings: 'slnt' 11">
+<span style="font-size: calc(var(--u)*58); line-height: calc(var(--u)*70)">+</span><span>800</span><span style="font-size: calc(var(--u)*62); align-self: flex-end; line-height: calc(var(--u)*92); margin-right: calc(var(--u)*12)">ألف</span>
+</div>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*24); line-height: calc(var(--u)*34)">ساعة مشاهدة لمحتوى يشدّ العين<br>ويخلّي الناس تتفاعل معه</p>
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="d-about" aria-label="إعلاناتي الرهيبه ما توقف" style="position: relative; margin-top: calc(var(--u)*120); height: calc(var(--u)*1570); background: #000; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: 0; top: calc(var(--u)*70); white-space: nowrap; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*230); line-height: calc(var(--u)*280); color: #f7f6f2; z-index: 1"><div class="dc-marquee" style="display: flex; width: max-content; animation: dcMarquee 50s linear infinite"><span style="padding-left: 0.3em">إعلاناتي الرهيبه ما توقف! . إعلاناتي الرهيبه ما توقف! .</span><span style="padding-left: 0.3em">إعلاناتي الرهيبه ما توقف! . إعلاناتي الرهيبه ما توقف! .</span></div></div>
+<img src="assets/about.jpg" alt="مصوّر يحمل كاميرا فيديو أمام شكل مروحي أبيض" style="position: absolute; left: calc(var(--u)*340); top: calc(var(--u)*432); width: calc(var(--u)*1240); height: calc(var(--u)*1138)">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: calc(var(--u)*40); top: calc(var(--u)*520); width: calc(var(--u)*100); height: calc(var(--u)*100)" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="9" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: calc(var(--u)*40); top: calc(var(--u)*520); width: calc(var(--u)*100); height: calc(var(--u)*100)" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="9" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+<svg viewBox="0 0 80 260" aria-hidden="true" style="position: absolute; left: calc(var(--u)*50); top: calc(var(--u)*860); width: calc(var(--u)*80); height: calc(var(--u)*260)" fill="none" stroke="#fff" stroke-width="4"><path d="M40 0V260M2 130H78"></path></svg>
+<svg viewBox="0 0 80 260" aria-hidden="true" style="position: absolute; right: calc(var(--u)*50); top: calc(var(--u)*860); width: calc(var(--u)*80); height: calc(var(--u)*260)" fill="none" stroke="#fff" stroke-width="4"><path d="M40 0V260M2 130H78"></path></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: calc(var(--u)*40); top: calc(var(--u)*1360); width: calc(var(--u)*100); height: calc(var(--u)*100)" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="9" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: calc(var(--u)*40); top: calc(var(--u)*1360); width: calc(var(--u)*100); height: calc(var(--u)*100)" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="9" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section id="d-portfolio" aria-label="شغلي" style="position: relative; z-index: 2; margin: calc(var(--u)*-64) calc(var(--u)*40) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u)*24)">
+<img src="assets/work-1.jpg" alt="واجهة معمارية بيضاء" style="display: block; width: 100%; aspect-ratio: 600 / 605; object-fit: cover; border-radius: calc(var(--u)*96)">
+<img src="assets/work-2.jpg" alt="شجرة وحيدة في الثلج" style="display: block; width: 100%; aspect-ratio: 600 / 605; object-fit: cover; border-radius: calc(var(--u)*96)">
+<img src="assets/work-3.jpg" alt="مبنى أبيض منحني" style="display: block; width: 100%; aspect-ratio: 600 / 605; object-fit: cover; border-radius: calc(var(--u)*96)">
+<img src="assets/work-4.jpg" alt="عجلة دوّارة بالأبيض والأسود" style="display: block; width: 100%; aspect-ratio: 600 / 605; object-fit: cover; border-radius: calc(var(--u)*96)">
+<img src="assets/work-5.jpg" alt="شخص خلف أوراق بيضاء" style="display: block; width: 100%; aspect-ratio: 600 / 605; object-fit: cover; border-radius: calc(var(--u)*96)">
+<img src="assets/work-6.jpg" alt="شخص خلف سعفة صفراء" style="position: relative; z-index: 3; display: block; width: 100%; aspect-ratio: 600 / 605; object-fit: cover; border-radius: calc(var(--u)*96); box-shadow: 0 calc(var(--u)*34) calc(var(--u)*60) rgba(240, 180, 40, 0.38)">
+</section>
+
+<!-- ================= CLIENTS ================= -->
+<section id="d-clients" aria-label="اشتغلت معهم" style="margin-top: calc(var(--u)*140)">
+<h2 style="margin: 0; padding: 0 calc(var(--u)*40); text-align: center; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*150); line-height: calc(var(--u)*190)">اشتغلت معهم</h2>
+<p style="margin: calc(var(--u)*24) calc(var(--u)*40) 0; text-align: center; font-size: calc(var(--u)*28); line-height: calc(var(--u)*42)">براندات وثقت فيني، وطلعنا مع بعض شغل نفتخر فيه</p>
+<div style="margin: calc(var(--u)*48) calc(var(--u)*40) 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc(var(--u)*160); gap: calc(var(--u)*20); font-size: calc(var(--u)*22); color: #8f8b83">
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/ford.png" alt="Ford" style="width: calc(var(--u)*193); height: calc(var(--u)*72); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/hyundai.png" alt="Hyundai" style="width: calc(var(--u)*135); height: calc(var(--u)*69); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/genesis.png" alt="Genesis" style="width: calc(var(--u)*220); height: calc(var(--u)*43); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/lincoln.png" alt="Lincoln" style="width: calc(var(--u)*200); height: calc(var(--u)*69); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/gwm.png" alt="GWM" style="width: calc(var(--u)*220); height: calc(var(--u)*41); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/guess.png" alt="GUESS" style="width: calc(var(--u)*220); height: calc(var(--u)*39); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/extra.png" alt="eXtra اكسترا" style="width: calc(var(--u)*128); height: calc(var(--u)*96); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/panda.png" alt="Panda بنده" style="width: calc(var(--u)*217); height: calc(var(--u)*64); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/othaim.png" alt="أسواق عبدالله العثيم" style="width: calc(var(--u)*72); height: calc(var(--u)*96); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/fitnesstime.png" alt="Fitness Time وقت اللياقة" style="width: calc(var(--u)*220); height: calc(var(--u)*43); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/budget.png" alt="Budget" style="width: calc(var(--u)*220); height: calc(var(--u)*51); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/eyewa.png" alt="eyewa ايوا" style="width: calc(var(--u)*220); height: calc(var(--u)*40); object-fit: contain"></div>
+</div>
+</section>
+
+<!-- ================= ADS ================= -->
+<section id="d-ads" aria-label="إعلاناتي" style="margin-top: calc(var(--u)*140)">
+<h2 style="margin: 0; padding: 0 calc(var(--u)*40); text-align: center; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*190); line-height: calc(var(--u)*220)">إعلاناتي</h2>
+<p style="margin: calc(var(--u)*84) calc(var(--u)*40) 0; text-align: center; font-size: calc(var(--u)*28); line-height: calc(var(--u)*42)">حملات ومقاطع صوّرتها للبراندات، من الفكرة لين ما صارت على الشاشة، شغّل وشوف بنفسك</p>
+<div style="margin: calc(var(--u)*48) calc(var(--u)*40) 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--u)*20)">
+<button type="button" class="open-feed thumb" data-i="0" aria-label="شغّل الإعلان 1" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*40); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark_hd.mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*84); height: calc(var(--u)*84); margin: calc(var(--u)*-42) 0 0 calc(var(--u)*-42); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*28); height: calc(var(--u)*28); margin-left: calc(var(--u)*4)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+<span style="position: absolute; right: calc(var(--u)*24); bottom: calc(var(--u)*20); font-size: calc(var(--u)*22); line-height: calc(var(--u)*30); color: #bdbab2">1</span>
+</button>
+<button type="button" class="open-feed thumb" data-i="1" aria-label="شغّل الإعلان 2" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*40); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark.mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*84); height: calc(var(--u)*84); margin: calc(var(--u)*-42) 0 0 calc(var(--u)*-42); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*28); height: calc(var(--u)*28); margin-left: calc(var(--u)*4)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+<span style="position: absolute; right: calc(var(--u)*24); bottom: calc(var(--u)*20); font-size: calc(var(--u)*22); line-height: calc(var(--u)*30); color: #bdbab2">2</span>
+</button>
+<button type="button" class="open-feed thumb" data-i="2" aria-label="شغّل الإعلان 3" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*40); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(9).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*84); height: calc(var(--u)*84); margin: calc(var(--u)*-42) 0 0 calc(var(--u)*-42); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*28); height: calc(var(--u)*28); margin-left: calc(var(--u)*4)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+<span style="position: absolute; right: calc(var(--u)*24); bottom: calc(var(--u)*20); font-size: calc(var(--u)*22); line-height: calc(var(--u)*30); color: #bdbab2">3</span>
+</button>
+<button type="button" class="open-feed thumb" data-i="3" aria-label="شغّل الإعلان 4" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*40); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(8).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*84); height: calc(var(--u)*84); margin: calc(var(--u)*-42) 0 0 calc(var(--u)*-42); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*28); height: calc(var(--u)*28); margin-left: calc(var(--u)*4)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+<span style="position: absolute; right: calc(var(--u)*24); bottom: calc(var(--u)*20); font-size: calc(var(--u)*22); line-height: calc(var(--u)*30); color: #bdbab2">4</span>
+</button>
+<button type="button" class="open-feed thumb" data-i="4" aria-label="شغّل الإعلان 5" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*40); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(7).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*84); height: calc(var(--u)*84); margin: calc(var(--u)*-42) 0 0 calc(var(--u)*-42); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*28); height: calc(var(--u)*28); margin-left: calc(var(--u)*4)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+<span style="position: absolute; right: calc(var(--u)*24); bottom: calc(var(--u)*20); font-size: calc(var(--u)*22); line-height: calc(var(--u)*30); color: #bdbab2">5</span>
+</button>
+<button type="button" class="open-feed thumb" data-i="5" aria-label="شغّل الإعلان 6" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*40); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(6).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*84); height: calc(var(--u)*84); margin: calc(var(--u)*-42) 0 0 calc(var(--u)*-42); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*28); height: calc(var(--u)*28); margin-left: calc(var(--u)*4)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+<span style="position: absolute; right: calc(var(--u)*24); bottom: calc(var(--u)*20); font-size: calc(var(--u)*22); line-height: calc(var(--u)*30); color: #bdbab2">6</span>
+</button>
+</div>
+<button type="button" class="open-feed" data-i="0" style="display: flex; align-items: center; justify-content: center; gap: calc(var(--u)*14); width: calc(var(--u)*480); margin: calc(var(--u)*40) auto 0; height: calc(var(--u)*72); box-sizing: border-box; border: 2px solid #000; border-radius: calc(var(--u)*36); background: transparent; color: #000; font-family: inherit; font-size: calc(var(--u)*26); cursor: pointer">شوف كل إعلاناتي (19)<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*20); height: calc(var(--u)*20)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg></button>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="d-services" aria-label="خدماتي" style="margin-top: calc(var(--u)*140)">
+<div aria-hidden="true" style="padding-bottom: calc(var(--u)*40); white-space: nowrap; overflow: hidden; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*190); line-height: calc(var(--u)*240)"><div class="dc-marquee" style="display: flex; width: max-content; animation: dcMarquee 38s linear infinite"><span style="padding-left: 0.3em">خدماتي . خدماتي . خدماتي . خدماتي . خدماتي . خدماتي .</span><span style="padding-left: 0.3em">خدماتي . خدماتي . خدماتي . خدماتي . خدماتي . خدماتي .</span></div></div>
+<div style="margin: calc(var(--u)*-20) calc(var(--u)*40) 0">
+<div style="display: flex; align-items: center; gap: calc(var(--u)*40); padding: calc(var(--u)*48) 0; border-bottom: 2px solid #eceae5">
+<span style="flex: none; width: calc(var(--u)*60); font-size: calc(var(--u)*30); line-height: calc(var(--u)*36); align-self: flex-start; padding-top: calc(var(--u)*32)">01</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*78); line-height: calc(var(--u)*100); font-variation-settings: 'slnt' 11">حملات إعلانية</h3>
+<p style="margin: calc(var(--u)*8) 0 0; font-size: calc(var(--u)*28); line-height: calc(var(--u)*42); color: #2b2a27">من الفكرة لين آخر لقطة، أمسك حملتك كاملة</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*212); height: calc(var(--u)*64); box-sizing: border-box; border: 2px solid #000; border-radius: calc(var(--u)*32); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*26)">احجز الحين</a>
+</div>
+<div style="display: flex; align-items: center; gap: calc(var(--u)*40); padding: calc(var(--u)*48) 0; border-bottom: 2px solid #eceae5">
+<span style="flex: none; width: calc(var(--u)*60); font-size: calc(var(--u)*30); line-height: calc(var(--u)*36); align-self: flex-start; padding-top: calc(var(--u)*32)">02</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*78); line-height: calc(var(--u)*100); font-variation-settings: 'slnt' 11">تصوير منتجات</h3>
+<p style="margin: calc(var(--u)*8) 0 0; font-size: calc(var(--u)*28); line-height: calc(var(--u)*42); color: #2b2a27">منتجك يطلع بأحلى صورة ويبيّع نفسه بنفسه</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*212); height: calc(var(--u)*64); box-sizing: border-box; border: 2px solid #000; border-radius: calc(var(--u)*32); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*26)">احجز الحين</a>
+</div>
+<div style="display: flex; align-items: center; gap: calc(var(--u)*40); padding: calc(var(--u)*48) 0; border-bottom: 2px solid #eceae5">
+<span style="flex: none; width: calc(var(--u)*60); font-size: calc(var(--u)*30); line-height: calc(var(--u)*36); align-self: flex-start; padding-top: calc(var(--u)*32)">03</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*78); line-height: calc(var(--u)*100); font-variation-settings: 'slnt' 11">فيديو إعلاني</h3>
+<p style="margin: calc(var(--u)*8) 0 0; font-size: calc(var(--u)*28); line-height: calc(var(--u)*42); color: #2b2a27">مقاطع قصيرة تشدّ الناس من أول ثانية</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*212); height: calc(var(--u)*64); box-sizing: border-box; border: 2px solid #000; border-radius: calc(var(--u)*32); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*26)">احجز الحين</a>
+</div>
+<div style="display: flex; align-items: center; gap: calc(var(--u)*40); padding: calc(var(--u)*48) 0; border-bottom: 2px solid #eceae5">
+<span style="flex: none; width: calc(var(--u)*60); font-size: calc(var(--u)*30); line-height: calc(var(--u)*36); align-self: flex-start; padding-top: calc(var(--u)*32)">04</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*78); line-height: calc(var(--u)*100); font-variation-settings: 'slnt' 11">محتوى البراند</h3>
+<p style="margin: calc(var(--u)*8) 0 0; font-size: calc(var(--u)*28); line-height: calc(var(--u)*42); color: #2b2a27">صور ومقاطع توحّد شكل البراند في كل مكان</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*212); height: calc(var(--u)*64); box-sizing: border-box; border: 2px solid #000; border-radius: calc(var(--u)*32); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*26)">احجز الحين</a>
+</div>
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="d-contact" style="margin: calc(var(--u)*120) calc(var(--u)*40) 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u)*40)">
+<a href="#d-top" aria-label="الشعار — العودة للأعلى" style="display: block; width: calc(var(--u)*96); height: calc(var(--u)*48)">
+<svg viewBox="0 0 96 48" aria-hidden="true" style="display: block; width: calc(var(--u)*96); height: calc(var(--u)*48)"><path d="M0 0A24 24 0 0 1 0 48Z" fill="#000"></path><path d="M24 0A24 24 0 0 1 24 48Z" fill="#000"></path><circle cx="72" cy="24" r="24" fill="#000"></circle></svg>
+</a>
+<a href="#d-top" style="height: calc(var(--u)*64); padding: 0 calc(var(--u)*36); border-radius: calc(var(--u)*32); background: #000; color: #f7f6f2; display: flex; align-items: center; font-size: calc(var(--u)*24); gap: calc(var(--u)*12)">ارجع فوق<svg viewBox="0 0 20 20" aria-hidden="true" style="width: calc(var(--u)*22); height: calc(var(--u)*22)" fill="none" stroke="#f7f6f2" stroke-width="2.4"><path d="M10 17V3M4 9L10 3L16 9"></path></svg></a>
+</div>
+<div style="margin-top: calc(var(--u)*64); max-width: calc(var(--u)*1100); margin-left: auto; margin-right: auto; padding: calc(var(--u)*64); border-radius: calc(var(--u)*64); background: #ffffff; border: 2px solid #ebe8e2; box-shadow: 0 calc(var(--u)*25) calc(var(--u)*64) rgba(0, 0, 0, 0.04); text-align: center">
+<h2 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*96); line-height: calc(var(--u)*120)">تواصل معي</h2>
+<p style="margin: calc(var(--u)*16) 0 0; font-size: calc(var(--u)*26); line-height: calc(var(--u)*40); color: #6f6c66">عندك براند وتبي إعلان يوقّف الناس عنده؟ اختر الطريقة اللي تناسبك ونبدأ</p>
+<div style="margin-top: calc(var(--u)*48); display: flex; flex-direction: row; gap: calc(var(--u)*24)">
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: 1; min-width: 0; height: calc(var(--u)*104); border-radius: calc(var(--u)*52); display: flex; align-items: center; justify-content: center; gap: calc(var(--u)*24); font-size: calc(var(--u)*28); font-weight: 500; box-sizing: border-box; background: #000; color: #f7f6f2"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: calc(var(--u)*36); height: calc(var(--u)*36); flex: none" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5L4.8 16.3A8.5 8.5 0 1 1 8 19.4Z"></path><path d="M9 8.6C9.2 8.1 9.5 8 9.8 8H10.3C10.5 8 10.7 8.1 10.8 8.4L11.5 10C11.6 10.3 11.5 10.5 11.4 10.7L10.9 11.3C11.5 12.5 12.5 13.5 13.7 14.1L14.3 13.6C14.5 13.4 14.8 13.4 15 13.5L16.6 14.2C16.9 14.3 17 14.5 17 14.7V15.2C17 15.5 16.8 15.8 16.4 16C15.8 16.3 15 16.4 14.1 16.1C11.8 15.3 9.9 13.4 9.1 11.1C8.8 10.2 8.9 9.4 9.2 8.8Z" fill="#ffffff" stroke="none"></path></svg>تواصل معي على الواتس اب</a>
+<a href="tel:+966548628111" style="flex: 1; min-width: 0; height: calc(var(--u)*104); border-radius: calc(var(--u)*52); display: flex; align-items: center; justify-content: center; gap: calc(var(--u)*24); font-size: calc(var(--u)*28); font-weight: 500; box-sizing: border-box; border: 2px solid #000; color: #000"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: calc(var(--u)*36); height: calc(var(--u)*36); flex: none" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4H9L11 9L8.5 10.5A11 11 0 0 0 13.5 15.5L15 13L20 15V19A2 2 0 0 1 18 21A16 16 0 0 1 3 6A2 2 0 0 1 5 4Z"></path></svg>تواصل معي اتصال مباشر</a>
+</div>
+</div>
+<nav aria-label="روابط التذييل" style="margin-top: calc(var(--u)*40); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u)*8) calc(var(--u)*56); font-size: calc(var(--u)*26); line-height: calc(var(--u)*44)">
+<a href="#d-top">الرئيسية</a>
+<a href="#d-about">مين أنا</a>
+<a href="#d-portfolio">شغلي</a>
+<a href="#d-ads">إعلاناتي</a>
+<a href="#d-services">خدماتي</a>
+<a href="#d-contact">تواصل معي</a>
+</nav>
+<div aria-hidden="true" style="margin-top: calc(var(--u)*40); height: calc(var(--u)*355); overflow: hidden">
+<div style="white-space: nowrap; text-align: center; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*427); line-height: calc(var(--u)*427)">الزهراني</div>
+</div>
+</footer>
+
+</div>
+</div>
+</div>
+
+<!-- ===================== نسخة الجوال ===================== -->
+<div class="v-mob">
+<div class="page">
+<div class="hero-wrap">
+<!-- ================= HEADER ================= -->
+<header class="site-header" style="position: relative; z-index: 5; margin: 0 calc(var(--u)*16); padding-top: calc(var(--u)*12)">
+<div style="height: calc(var(--u)*56); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e6e3dd; border-bottom: 1px solid #e6e3dd">
+<a href="#top" aria-label="الشعار — الرئيسية" style="display: block; width: calc(var(--u)*64); height: calc(var(--u)*32)">
+<svg viewBox="0 0 96 48" aria-hidden="true" style="display: block; width: calc(var(--u)*64); height: calc(var(--u)*32)"><path d="M0 0A24 24 0 0 1 0 48Z" fill="#000"></path><path d="M24 0A24 24 0 0 1 24 48Z" fill="#000"></path><circle cx="72" cy="24" r="24" fill="#000"></circle></svg>
+</a>
+<button type="button" aria-label="القائمة" id="menuBtn" aria-controls="menu" aria-expanded="false" style="width: calc(var(--u)*44); height: calc(var(--u)*44); border-radius: 50%; border: 0; padding: 0; background: #000; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg id="icClose" hidden viewBox="0 0 20 20" aria-hidden="true" style="width: calc(var(--u)*18); height: calc(var(--u)*18)" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 3L17 17M17 3L3 17"></path></svg>
+<svg id="icOpen" viewBox="0 0 20 20" aria-hidden="true" style="width: calc(var(--u)*18); height: calc(var(--u)*18)" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 7H18M2 13H18"></path></svg>
+</button>
+</div>
+<nav aria-label="القائمة الرئيسية" id="menu" hidden style="position: absolute; left: 0; right: 0; top: calc(var(--u)*76); background: #000; border-radius: calc(var(--u)*28); padding: calc(var(--u)*12) calc(var(--u)*24); display: flex; flex-direction: column; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*28); line-height: calc(var(--u)*40)">
+<a href="#top" style="color: #f7f6f2; padding: calc(var(--u)*10) 0; border-bottom: 1px solid #2a2a2a">الرئيسية</a>
+<a href="#about" style="color: #f7f6f2; padding: calc(var(--u)*10) 0; border-bottom: 1px solid #2a2a2a">مين أنا</a>
+<a href="#portfolio" style="color: #f7f6f2; padding: calc(var(--u)*10) 0; border-bottom: 1px solid #2a2a2a">شغلي</a>
+<a href="#ads" style="color: #f7f6f2; padding: calc(var(--u)*10) 0; border-bottom: 1px solid #2a2a2a">إعلاناتي</a>
+<a href="#services" style="color: #f7f6f2; padding: calc(var(--u)*10) 0; border-bottom: 1px solid #2a2a2a">خدماتي</a>
+<a href="#contact" style="color: #f5a623; padding: calc(var(--u)*10) 0">تواصل معي</a>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" aria-label="الوليد الزهراني" style="margin: 0 calc(var(--u)*16); flex: 1">
+<h1 style="margin: calc(var(--u)*22) 0 0; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*83); line-height: calc(var(--u)*89)">
+<span style="display: block; text-align: center">الوليــد</span>
+<span style="display: block; text-align: center">الزهراني</span>
+</h1>
+<p style="margin: calc(var(--u)*40) auto 0; width: calc(var(--u)*352); text-align: justify; text-align-last: center; font-size: calc(var(--u)*15); line-height: calc(var(--u)*24)">هلا والله! أنا الوليد، مصوّر إعلاني أشتغل مع البراندات، أطلّع منتجك وقصتك بصورة تلفت العين وتعلق بالبال، وتخلّي جمهورك يوقف عندها ويتفاعل</p>
+
+<div style="position: relative; margin-top: calc(var(--u)*24); width: calc(var(--u)*358); height: calc(var(--u)*375)">
+<img src="assets/hero.webp" alt="الوليد الزهراني بالأبيض والأسود على خلفية برتقالية" style="position: absolute; left: 0; top: 0; width: calc(var(--u)*358); height: calc(var(--u)*375); filter: drop-shadow(0 calc(var(--u)*16) calc(var(--u)*20) rgba(226, 160, 70, 0.28))">
+<a href="#portfolio" aria-label="شوف شغلي" style="position: absolute; left: calc(var(--u)*1); top: 0; width: calc(var(--u)*44); height: calc(var(--u)*44); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 64 64" aria-hidden="true" style="width: calc(var(--u)*24); height: calc(var(--u)*24)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22C6 19.8 7.8 18 10 18H19L24 11H40L45 18H54C56.2 18 58 19.8 58 22V49C58 51.2 56.2 53 54 53H10C7.8 53 6 51.2 6 49Z"></path><circle cx="32" cy="35" r="11"></circle><path d="M49 26H51"></path></svg>
+</a>
+<div role="img" aria-label="أيقونة حملات إعلانية" style="position: absolute; left: calc(var(--u)*311); top: calc(var(--u)*236); width: calc(var(--u)*42); height: calc(var(--u)*42); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: calc(var(--u)*22); height: calc(var(--u)*22)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26V38H18L40 50V14L18 26Z"></path><path d="M18 38L22 52H29L26 39"></path><path d="M47 25C49.5 27 50.5 29.5 50.5 32S49.5 37 47 39"></path><path d="M53 19C57 22.5 59 27 59 32S57 41.5 53 45"></path></svg></div>
+<div role="img" aria-label="أيقونة تصوير فيديو إعلاني" style="position: absolute; left: calc(var(--u)*311); top: calc(var(--u)*282); width: calc(var(--u)*42); height: calc(var(--u)*42); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: calc(var(--u)*22); height: calc(var(--u)*22)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26H56V54H8Z"></path><path d="M8 26L6 14L52 6L54 18"></path><path d="M18 12L23 22M30 10L35 20M42 8L47 18"></path><path d="M27 33V47L39 40Z"></path></svg></div>
+<a href="#about" aria-label="اعرف عني أكثر" style="position: absolute; left: calc(var(--u)*311); top: calc(var(--u)*328); width: calc(var(--u)*44); height: calc(var(--u)*44); border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*16); height: calc(var(--u)*16)" fill="none" stroke="#fff" stroke-width="3.5"><path d="M36 36L5 5M5 30V5H30"></path></svg>
+</a>
+</div>
+
+<div style="margin-top: calc(var(--u)*24); display: flex; align-items: center; gap: calc(var(--u)*12)">
+<div style="flex: 1; height: 1px; background: #dedad3"></div>
+<div style="display: flex; flex: none; gap: calc(var(--u)*14)">
+<a href="https://www.tiktok.com/@w2dz" target="_blank" rel="noopener" aria-label="تيك توك" style="width: calc(var(--u)*44); height: calc(var(--u)*44); border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" aria-hidden="true" style="width: calc(var(--u)*24); height: calc(var(--u)*24)" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 7V30.5A7.5 7.5 0 1 1 19.5 23"></path><path d="M27 7C27.8 12.5 31.5 16 37 16.5"></path></svg></a>
+<a href="https://www.instagram.com/w2dz.z" target="_blank" rel="noopener" aria-label="انستقرام" style="width: calc(var(--u)*44); height: calc(var(--u)*44); border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" aria-hidden="true" style="width: calc(var(--u)*24); height: calc(var(--u)*24)" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="10"></rect><circle cx="24" cy="24" r="7.5"></circle><circle cx="33.5" cy="14.5" r="1.8" fill="#000" stroke="none"></circle></svg></a>
+<a href="https://snapchat.com/t/XSzmyDr5" target="_blank" rel="noopener" aria-label="سناب شات" style="width: calc(var(--u)*44); height: calc(var(--u)*44); border-radius: 50%; background: #f7a93b; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 48 48" aria-hidden="true" style="width: calc(var(--u)*24); height: calc(var(--u)*24)" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7C17 7 13.5 12 13.5 17.5V22L10.5 23C9.5 23.5 9.5 24.5 10.5 25L13.5 26C12.5 30 9.5 33 5.5 34C6.5 35.5 8.5 36 10.5 36.5L11.5 39.5L15.5 39C17.5 40 19.5 42 24 42S30.5 40 32.5 39L36.5 39.5L37.5 36.5C39.5 36 41.5 35.5 42.5 34C38.5 33 35.5 30 34.5 26L37.5 25C38.5 24.5 38.5 23.5 37.5 23L34.5 22V17.5C34.5 12 31 7 24 7Z"></path></svg></a>
+</div>
+<div style="flex: 1; height: 1px; background: #dedad3"></div>
+</div>
+
+<div style="margin-top: calc(var(--u)*26); display: flex; gap: calc(var(--u)*16)">
+<div style="flex: 1; text-align: center">
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--u)*2); font-family: Cairo, sans-serif; font-weight: 900; font-size: calc(var(--u)*48); line-height: calc(var(--u)*52); font-variation-settings: 'slnt' 11">
+<span style="font-size: calc(var(--u)*24); line-height: calc(var(--u)*30)">+</span><span>250</span><span style="font-size: calc(var(--u)*26); align-self: flex-end; line-height: calc(var(--u)*40); margin-right: calc(var(--u)*5)">ألف</span>
+</div>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*13); line-height: calc(var(--u)*20)">مشاهدة لحملات وصلت لناس كثير وتركت أثر ما ينتسى</p>
+</div>
+<div style="flex: 1; text-align: center">
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--u)*2); font-family: Cairo, sans-serif; font-weight: 900; font-size: calc(var(--u)*48); line-height: calc(var(--u)*52); font-variation-settings: 'slnt' 11">
+<span style="font-size: calc(var(--u)*24); line-height: calc(var(--u)*30)">+</span><span>800</span><span style="font-size: calc(var(--u)*26); align-self: flex-end; line-height: calc(var(--u)*40); margin-right: calc(var(--u)*5)">ألف</span>
+</div>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*13); line-height: calc(var(--u)*20)">ساعة مشاهدة لمحتوى يشدّ العين ويخلّي الناس تتفاعل معه</p>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" aria-label="إعلاناتي الرهيبه ما توقف" style="position: relative; margin-top: calc(var(--u)*48); height: calc(var(--u)*490); background: #000; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: 0; top: calc(var(--u)*20); white-space: nowrap; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*90); line-height: calc(var(--u)*110); color: #f7f6f2; z-index: 1"><div class="dc-marquee" style="display: flex; width: max-content; animation: dcMarquee 24s linear infinite"><span style="padding-left: 0.3em">إعلاناتي الرهيبه ما توقف! . إعلاناتي الرهيبه ما توقف! .</span><span style="padding-left: 0.3em">إعلاناتي الرهيبه ما توقف! . إعلاناتي الرهيبه ما توقف! .</span></div></div>
+<img src="assets/about.jpg" alt="مصوّر يحمل كاميرا فيديو أمام شكل مروحي أبيض" style="position: absolute; left: calc(var(--u)*45); top: calc(var(--u)*210); width: calc(var(--u)*300); height: calc(var(--u)*280)">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: calc(var(--u)*6); top: calc(var(--u)*162); width: calc(var(--u)*34); height: calc(var(--u)*34)" fill="none" stroke="#fff" stroke-width="4"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="10" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: calc(var(--u)*6); top: calc(var(--u)*162); width: calc(var(--u)*34); height: calc(var(--u)*34)" fill="none" stroke="#fff" stroke-width="4"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="10" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+<svg viewBox="0 0 80 260" aria-hidden="true" style="position: absolute; left: calc(var(--u)*9); top: calc(var(--u)*270); width: calc(var(--u)*28); height: calc(var(--u)*90)" fill="none" stroke="#fff" stroke-width="6"><path d="M40 0V260M2 130H78"></path></svg>
+<svg viewBox="0 0 80 260" aria-hidden="true" style="position: absolute; right: calc(var(--u)*9); top: calc(var(--u)*270); width: calc(var(--u)*28); height: calc(var(--u)*90)" fill="none" stroke="#fff" stroke-width="6"><path d="M40 0V260M2 130H78"></path></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: calc(var(--u)*6); top: calc(var(--u)*410); width: calc(var(--u)*34); height: calc(var(--u)*34)" fill="none" stroke="#fff" stroke-width="4"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="10" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: calc(var(--u)*6); top: calc(var(--u)*410); width: calc(var(--u)*34); height: calc(var(--u)*34)" fill="none" stroke="#fff" stroke-width="4"><circle cx="50" cy="50" r="26"></circle><circle cx="50" cy="50" r="10" fill="#fff" stroke="none"></circle><path d="M50 0V24M50 76V100M0 50H24M76 50H100"></path></svg>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section id="portfolio" aria-label="شغلي" style="position: relative; z-index: 2; margin: calc(var(--u)*-24) calc(var(--u)*16) 0; height: calc(var(--u)*540)">
+<img src="assets/work-1.jpg" alt="واجهة معمارية بيضاء" style="position: absolute; right: 0; top: 0; width: calc(var(--u)*171); height: calc(var(--u)*172); object-fit: cover; border-radius: calc(var(--u)*34); z-index: 1">
+<img src="assets/work-2.jpg" alt="شجرة وحيدة في الثلج" style="position: absolute; left: 0; top: 0; width: calc(var(--u)*171); height: calc(var(--u)*172); object-fit: cover; border-radius: calc(var(--u)*34); z-index: 1">
+<img src="assets/work-3.jpg" alt="مبنى أبيض منحني" style="position: absolute; right: 0; top: calc(var(--u)*184); width: calc(var(--u)*171); height: calc(var(--u)*172); object-fit: cover; border-radius: calc(var(--u)*34); z-index: 1">
+<img src="assets/work-4.jpg" alt="عجلة دوّارة بالأبيض والأسود" style="position: absolute; left: 0; top: calc(var(--u)*184); width: calc(var(--u)*171); height: calc(var(--u)*172); object-fit: cover; border-radius: calc(var(--u)*34); z-index: 1">
+<img src="assets/work-5.jpg" alt="شخص خلف أوراق بيضاء" style="position: absolute; right: 0; top: calc(var(--u)*368); width: calc(var(--u)*171); height: calc(var(--u)*172); object-fit: cover; border-radius: calc(var(--u)*34); z-index: 1">
+<img src="assets/work-6.jpg" alt="شخص خلف سعفة صفراء" style="position: absolute; left: 0; top: calc(var(--u)*368); width: calc(var(--u)*171); height: calc(var(--u)*172); object-fit: cover; border-radius: calc(var(--u)*34); z-index: 3; box-shadow: 0 calc(var(--u)*12) calc(var(--u)*24) rgba(240, 180, 40, 0.38)">
+</section>
+
+<!-- ================= CLIENTS ================= -->
+<section id="clients" aria-label="اشتغلت معهم" style="margin-top: calc(var(--u)*44)">
+<h2 style="margin: 0; padding: 0 calc(var(--u)*16); text-align: center; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*44); line-height: calc(var(--u)*60)">اشتغلت معهم</h2>
+<p style="margin: calc(var(--u)*12) calc(var(--u)*16) 0; text-align: center; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22)">براندات وثقت فيني، وطلعنا مع بعض شغل نفتخر فيه</p>
+<div style="margin: calc(var(--u)*16) calc(var(--u)*16) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(var(--u)*64); gap: calc(var(--u)*10); font-size: calc(var(--u)*11); color: #8f8b83">
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/ford.png" alt="Ford" style="width: calc(var(--u)*75); height: calc(var(--u)*28); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/hyundai.png" alt="Hyundai" style="width: calc(var(--u)*52); height: calc(var(--u)*27); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/genesis.png" alt="Genesis" style="width: calc(var(--u)*96); height: calc(var(--u)*19); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/lincoln.png" alt="Lincoln" style="width: calc(var(--u)*78); height: calc(var(--u)*27); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/gwm.png" alt="GWM" style="width: calc(var(--u)*96); height: calc(var(--u)*18); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/guess.png" alt="GUESS" style="width: calc(var(--u)*96); height: calc(var(--u)*17); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/extra.png" alt="eXtra اكسترا" style="width: calc(var(--u)*53); height: calc(var(--u)*40); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/panda.png" alt="Panda بنده" style="width: calc(var(--u)*85); height: calc(var(--u)*25); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/othaim.png" alt="أسواق عبدالله العثيم" style="width: calc(var(--u)*31); height: calc(var(--u)*42); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/fitnesstime.png" alt="Fitness Time وقت اللياقة" style="width: calc(var(--u)*96); height: calc(var(--u)*19); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/budget.png" alt="Budget" style="width: calc(var(--u)*95); height: calc(var(--u)*22); object-fit: contain"></div>
+<div style="display: flex; align-items: center; justify-content: center"><img src="assets/logos/eyewa.png" alt="eyewa ايوا" style="width: calc(var(--u)*96); height: calc(var(--u)*18); object-fit: contain"></div>
+</div>
+</section>
+
+<!-- ================= ADS ================= -->
+<section id="ads" aria-label="إعلاناتي" style="margin-top: calc(var(--u)*44)">
+<h2 style="margin: 0; padding: 0 calc(var(--u)*16); text-align: center; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*64); line-height: calc(var(--u)*84)">إعلاناتي</h2>
+<p style="margin: calc(var(--u)*26) calc(var(--u)*16) 0; text-align: center; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22)">حملات ومقاطع صوّرتها للبراندات، من الفكرة لين ما صارت على الشاشة، شغّل وشوف بنفسك</p>
+<div class="ads-grid" style="margin: calc(var(--u)*16) calc(var(--u)*16) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u)*8)">
+<button type="button" class="open-feed thumb" data-i="0" aria-label="شغّل الإعلان 1" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*18); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark_hd.mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*38); height: calc(var(--u)*38); margin: calc(var(--u)*-19) 0 0 calc(var(--u)*-19); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*2)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+</button>
+
+<button type="button" class="open-feed thumb" data-i="1" aria-label="شغّل الإعلان 2" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*18); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark.mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*38); height: calc(var(--u)*38); margin: calc(var(--u)*-19) 0 0 calc(var(--u)*-19); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*2)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+</button>
+
+<button type="button" class="open-feed thumb" data-i="2" aria-label="شغّل الإعلان 3" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*18); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(9).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*38); height: calc(var(--u)*38); margin: calc(var(--u)*-19) 0 0 calc(var(--u)*-19); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*2)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+</button>
+
+<button type="button" class="open-feed thumb" data-i="3" aria-label="شغّل الإعلان 4" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*18); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(8).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*38); height: calc(var(--u)*38); margin: calc(var(--u)*-19) 0 0 calc(var(--u)*-19); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*2)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+</button>
+
+<button type="button" class="open-feed thumb" data-i="4" aria-label="شغّل الإعلان 5" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*18); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(7).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*38); height: calc(var(--u)*38); margin: calc(var(--u)*-19) 0 0 calc(var(--u)*-19); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*2)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+</button>
+
+<button type="button" class="open-feed thumb" data-i="5" aria-label="شغّل الإعلان 6" style="position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: calc(var(--u)*18); overflow: hidden; background: radial-gradient(circle at 70% 25%, #2e2e2e, #0a0a0a 75%); cursor: pointer">
+<video src="https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(6).mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span style="position: absolute; left: 50%; top: 50%; width: calc(var(--u)*38); height: calc(var(--u)*38); margin: calc(var(--u)*-19) 0 0 calc(var(--u)*-19); border-radius: 50%; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*13); height: calc(var(--u)*13); margin-left: calc(var(--u)*2)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg>
+</span>
+</button>
+
+</div>
+<button type="button" class="open-feed" data-i="0" style="display: flex; align-items: center; justify-content: center; gap: calc(var(--u)*8); width: calc(100% - calc(var(--u)*32)); margin: calc(var(--u)*16) calc(var(--u)*16) 0; height: calc(var(--u)*44); box-sizing: border-box; border: 1.5px solid #000; border-radius: calc(var(--u)*22); background: transparent; color: #000; font-family: inherit; font-size: calc(var(--u)*14); cursor: pointer">شوف كل إعلاناتي (19)<svg viewBox="0 0 40 40" aria-hidden="true" style="width: calc(var(--u)*11); height: calc(var(--u)*11)"><path d="M8 4L36 20L8 36Z" fill="#000"></path></svg></button>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" aria-label="خدماتي" style="margin-top: calc(var(--u)*44)">
+<div aria-hidden="true" style="padding-bottom: calc(var(--u)*24); white-space: nowrap; overflow: hidden; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*64); line-height: calc(var(--u)*84)"><div class="dc-marquee" style="display: flex; width: max-content; animation: dcMarquee 16s linear infinite"><span style="padding-left: 0.3em">خدماتي . خدماتي . خدماتي . خدماتي .</span><span style="padding-left: 0.3em">خدماتي . خدماتي . خدماتي . خدماتي .</span></div></div>
+<div style="margin: calc(var(--u)*-12) calc(var(--u)*16) 0">
+<div style="display: flex; align-items: center; gap: calc(var(--u)*12); padding: calc(var(--u)*22) 0; border-bottom: 1px solid #e6e3dd">
+<span style="flex: none; width: calc(var(--u)*22); font-size: calc(var(--u)*14); line-height: calc(var(--u)*20); align-self: flex-start; padding-top: calc(var(--u)*10)">01</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*30); line-height: calc(var(--u)*38); font-variation-settings: 'slnt' 11">حملات إعلانية</h3>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22); color: #2b2a27">من الفكرة لين آخر لقطة، أمسك حملتك كاملة</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*104); height: calc(var(--u)*44); box-sizing: border-box; border: 1.5px solid #000; border-radius: calc(var(--u)*22); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*14)">احجز الحين</a>
+</div>
+<div style="display: flex; align-items: center; gap: calc(var(--u)*12); padding: calc(var(--u)*22) 0; border-bottom: 1px solid #e6e3dd">
+<span style="flex: none; width: calc(var(--u)*22); font-size: calc(var(--u)*14); line-height: calc(var(--u)*20); align-self: flex-start; padding-top: calc(var(--u)*10)">02</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*30); line-height: calc(var(--u)*38); font-variation-settings: 'slnt' 11">تصوير منتجات</h3>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22); color: #2b2a27">منتجك يطلع بأحلى صورة ويبيّع نفسه بنفسه</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*104); height: calc(var(--u)*44); box-sizing: border-box; border: 1.5px solid #000; border-radius: calc(var(--u)*22); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*14)">احجز الحين</a>
+</div>
+<div style="display: flex; align-items: center; gap: calc(var(--u)*12); padding: calc(var(--u)*22) 0; border-bottom: 1px solid #e6e3dd">
+<span style="flex: none; width: calc(var(--u)*22); font-size: calc(var(--u)*14); line-height: calc(var(--u)*20); align-self: flex-start; padding-top: calc(var(--u)*10)">03</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*30); line-height: calc(var(--u)*38); font-variation-settings: 'slnt' 11">فيديو إعلاني</h3>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22); color: #2b2a27">مقاطع قصيرة تشدّ الناس من أول ثانية</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*104); height: calc(var(--u)*44); box-sizing: border-box; border: 1.5px solid #000; border-radius: calc(var(--u)*22); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*14)">احجز الحين</a>
+</div>
+<div style="display: flex; align-items: center; gap: calc(var(--u)*12); padding: calc(var(--u)*22) 0; border-bottom: 1px solid #e6e3dd">
+<span style="flex: none; width: calc(var(--u)*22); font-size: calc(var(--u)*14); line-height: calc(var(--u)*20); align-self: flex-start; padding-top: calc(var(--u)*10)">04</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 800; font-size: calc(var(--u)*30); line-height: calc(var(--u)*38); font-variation-settings: 'slnt' 11">محتوى البراند</h3>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22); color: #2b2a27">صور ومقاطع توحّد شكل البراند في كل مكان</p>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; width: calc(var(--u)*104); height: calc(var(--u)*44); box-sizing: border-box; border: 1.5px solid #000; border-radius: calc(var(--u)*22); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*14)">احجز الحين</a>
+</div>
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact" style="margin: calc(var(--u)*48) calc(var(--u)*16) 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u)*16); flex-wrap: wrap">
+<a href="#top" aria-label="الشعار — العودة للأعلى" style="display: block; width: calc(var(--u)*64); height: calc(var(--u)*32)">
+<svg viewBox="0 0 96 48" aria-hidden="true" style="display: block; width: calc(var(--u)*64); height: calc(var(--u)*32)"><path d="M0 0A24 24 0 0 1 0 48Z" fill="#000"></path><path d="M24 0A24 24 0 0 1 24 48Z" fill="#000"></path><circle cx="72" cy="24" r="24" fill="#000"></circle></svg>
+</a>
+<a href="#top" style="height: calc(var(--u)*44); padding: 0 calc(var(--u)*20); border-radius: calc(var(--u)*22); background: #000; color: #f7f6f2; display: flex; align-items: center; font-size: calc(var(--u)*14); gap: calc(var(--u)*8)">ارجع فوق<svg viewBox="0 0 20 20" aria-hidden="true" style="width: calc(var(--u)*14); height: calc(var(--u)*14)" fill="none" stroke="#f7f6f2" stroke-width="2.4"><path d="M10 17V3M4 9L10 3L16 9"></path></svg></a>
+</div>
+<div style="margin-top: calc(var(--u)*28); padding: calc(var(--u)*24); border-radius: calc(var(--u)*32); background: #ffffff; border: 2px solid #ebe8e2; box-shadow: 0 calc(var(--u)*9) calc(var(--u)*24) rgba(0, 0, 0, 0.04); text-align: center">
+<h2 style="margin: 0; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*40); line-height: calc(var(--u)*56)">تواصل معي</h2>
+<p style="margin: calc(var(--u)*6) 0 0; font-size: calc(var(--u)*14); line-height: calc(var(--u)*22); color: #6f6c66">عندك براند وتبي إعلان يوقّف الناس عنده؟ اختر الطريقة اللي تناسبك ونبدأ</p>
+<div style="margin-top: calc(var(--u)*18); display: flex; flex-direction: column; gap: calc(var(--u)*12)">
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" style="flex: none; height: calc(var(--u)*58); border-radius: calc(var(--u)*29); display: flex; align-items: center; justify-content: center; gap: calc(var(--u)*12); font-size: calc(var(--u)*16); font-weight: 500; box-sizing: border-box; background: #000; color: #f7f6f2"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: calc(var(--u)*22); height: calc(var(--u)*22); flex: none" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5L4.8 16.3A8.5 8.5 0 1 1 8 19.4Z"></path><path d="M9 8.6C9.2 8.1 9.5 8 9.8 8H10.3C10.5 8 10.7 8.1 10.8 8.4L11.5 10C11.6 10.3 11.5 10.5 11.4 10.7L10.9 11.3C11.5 12.5 12.5 13.5 13.7 14.1L14.3 13.6C14.5 13.4 14.8 13.4 15 13.5L16.6 14.2C16.9 14.3 17 14.5 17 14.7V15.2C17 15.5 16.8 15.8 16.4 16C15.8 16.3 15 16.4 14.1 16.1C11.8 15.3 9.9 13.4 9.1 11.1C8.8 10.2 8.9 9.4 9.2 8.8Z" fill="#ffffff" stroke="none"></path></svg>تواصل معي على الواتس اب</a>
+<a href="tel:+966548628111" style="flex: none; height: calc(var(--u)*58); border-radius: calc(var(--u)*29); display: flex; align-items: center; justify-content: center; gap: calc(var(--u)*12); font-size: calc(var(--u)*16); font-weight: 500; box-sizing: border-box; border: 2px solid #000; color: #000"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: calc(var(--u)*22); height: calc(var(--u)*22); flex: none" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4H9L11 9L8.5 10.5A11 11 0 0 0 13.5 15.5L15 13L20 15V19A2 2 0 0 1 18 21A16 16 0 0 1 3 6A2 2 0 0 1 5 4Z"></path></svg>تواصل معي اتصال مباشر</a>
+</div>
+</div>
+<nav aria-label="روابط التذييل" style="margin-top: calc(var(--u)*20); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(var(--u)*4) calc(var(--u)*22); font-size: calc(var(--u)*15); line-height: calc(var(--u)*30)">
+<a href="#top">الرئيسية</a>
+<a href="#about">مين أنا</a>
+<a href="#portfolio">شغلي</a>
+<a href="#ads">إعلاناتي</a>
+<a href="#services">خدماتي</a>
+<a href="#contact">تواصل معي</a>
+</nav>
+<div aria-hidden="true" style="margin-top: calc(var(--u)*22); height: calc(var(--u)*69); overflow: hidden">
+<div style="white-space: nowrap; text-align: center; font-family: Cairo, sans-serif; font-weight: 1000; font-size: calc(var(--u)*83); line-height: calc(var(--u)*83)">الزهراني</div>
+</div>
+</footer>
+
+</div>
+</div>
+
+<!-- ===== عرض الإعلانات بطريقة تيك توك ===== -->
+<div id="feed" class="feed" role="dialog" aria-modal="true" aria-label="إعلاناتي" hidden>
+<div class="feed-track" id="feedTrack"></div>
+<div class="feed-top">
+<span class="feed-count" id="feedCount" dir="ltr">1 / 1</span>
+<div class="feed-btns">
+<button type="button" class="feed-btn" id="feedMute" aria-label="شغّل الصوت">
+<svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V15H8L13 19V5L8 9Z"></path><path d="M17 9L22 14M22 9L17 14"></path></svg>
+<svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9V15H8L13 19V5L8 9Z"></path><path d="M16.5 8.5C17.5 9.5 18 10.7 18 12S17.5 14.5 16.5 15.5M19.5 6C21 7.6 22 9.7 22 12S21 16.4 19.5 18"></path></svg>
+</button>
+<button type="button" class="feed-btn" id="feedClose" aria-label="سكّر الإعلانات">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"></path></svg>
+</button>
+</div>
+</div>
+<div class="feed-hint" id="feedHint" role="status" hidden>
+<span class="feed-hint-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7L12 13L18 7"></path><path d="M6 13L12 19L18 13"></path></svg></span>
+<span>اسحب للأسفل عشان تشوف باقي الإعلانات</span>
+</div>
+<div class="feed-bottom">
+<div class="feed-who">
+<img src="assets/avatar.jpg" alt="">
+<div><p class="feed-name">الوليد الزهراني</p><p class="feed-role">مصوّر إعلاني</p></div>
+</div>
+<a href="https://wa.me/966548628111?text=%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A7%D8%A8%D8%BA%D9%89%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" class="feed-cta" id="feedCta">احجز الحين</a>
+</div>
+</div>
+
+<script>
+// زر القائمة في الجوال
+(function () {
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('menu'),
+      icOpen = document.getElementById('icOpen'), icClose = document.getElementById('icClose');
+  if (!btn) return;
+  function set(open) {
+    menu.hidden = !open; icOpen.hidden = open; icClose.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'سكّر القائمة' : 'القائمة');
+  }
+  btn.addEventListener('click', function () { set(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+// عرض الإعلانات بطريقة تيك توك: يفتح على الإعلان المختار، وبالسحب ينتقل للي بعده
+(function () {
+  var ADS = ["https://media.waleed-alzahrani.sa/tiktok_video_no_watermark_hd.mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark.mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(9).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(8).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(7).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(6).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(5).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(4).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(3).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(2).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(17).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(16).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(15).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(14).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(13).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(12).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(11).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(10).mp4", "https://media.waleed-alzahrani.sa/tiktok_video_no_watermark%20(1).mp4"];
+  var N = ADS.length;
+  var feed = document.getElementById('feed'), track = document.getElementById('feedTrack'),
+      count = document.getElementById('feedCount'), hint = document.getElementById('feedHint'),
+      muteBtn = document.getElementById('feedMute');
+  var slides = [], vids = [], active = 0, start = 0, muted = true, swiped = false, timers = [], raf = 0;
+
+  ADS.forEach(function (src, i) {
+    var s = document.createElement('div'); s.className = 'slide';
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none';
+    v.setAttribute('aria-label', 'الإعلان ' + (i + 1));
+    v.addEventListener('playing', function () { s.classList.add('ready'); s.classList.remove('is-paused'); });
+    v.addEventListener('loadeddata', function () { s.classList.add('ready'); });
+    s.appendChild(v);
+    s.insertAdjacentHTML('beforeend', '<span class="spin"></span><span class="paused"><svg viewBox="0 0 40 40"><path d="M8 4L36 20L8 36Z"/></svg></span>');
+    // ضغطة على الإعلان: إيقاف مؤقت / تشغيل
+    s.addEventListener('click', function () {
+      if (v.paused) { play(v); } else { v.pause(); s.classList.add('is-paused'); }
+    });
+    track.appendChild(s); slides.push(s); vids.push(v);
+  });
+
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function load(i) { var v = vids[i]; if (v && !v.getAttribute('src')) { v.src = ADS[i]; v.preload = 'auto'; } }
+  function activate(i) {
+    active = i; count.textContent = (i + 1) + ' / ' + N;
+    load(i); load(i + 1); load(i - 1);
+    vids.forEach(function (v, k) {
+      if (k === i) { v.muted = muted; slides[k].classList.remove('is-paused'); play(v); }
+      else { v.pause(); }
+    });
+  }
+  function showHint(on) { hint.hidden = !on; }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function open(i) {
+    start = i; feed.hidden = false;
+    document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+    track.scrollTop = i * track.clientHeight;
+    activate(i);
+    clearTimers(); showHint(false);
+    if (!swiped && N > 1) {
+      timers.push(setTimeout(function () { showHint(true); }, 700));
+      timers.push(setTimeout(function () { showHint(false); }, 5500));
+    }
+    try { history.pushState({ feed: 1 }, ''); } catch (e) {}
+  }
+  function close(fromHistory) {
+    if (feed.hidden) return;
+    vids.forEach(function (v) { v.pause(); });
+    feed.hidden = true; clearTimers(); showHint(false);
+    document.documentElement.style.overflow = ''; document.body.style.overflow = '';
+    if (!fromHistory) { try { if (history.state && history.state.feed) history.back(); } catch (e) {} }
+  }
+
+  track.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      var h = track.clientHeight || 1;
+      var i = Math.max(0, Math.min(N - 1, Math.round(track.scrollTop / h)));
+      if (Math.abs(track.scrollTop - start * h) > 12) { swiped = true; showHint(false); }
+      if (i !== active) activate(i);
+    });
+  }, { passive: true });
+
+  muteBtn.addEventListener('click', function (e) {
+    e.stopPropagation(); muted = !muted; vids[active].muted = muted; if (!muted) play(vids[active]);
+    muteBtn.querySelector('.ic-muted').hidden = !muted; muteBtn.querySelector('.ic-sound').hidden = muted;
+    muteBtn.setAttribute('aria-label', muted ? 'شغّل الصوت' : 'اكتم الصوت');
+  });
+  document.getElementById('feedClose').addEventListener('click', function () { close(false); });
+  document.getElementById('feedCta').addEventListener('click', function () { close(false); });
+  document.addEventListener('keydown', function (e) {
+    if (feed.hidden) return;
+    if (e.key === 'Escape') close(false);
+    if (e.key === 'ArrowDown') track.scrollBy({ top: track.clientHeight, behavior: 'smooth' });
+    if (e.key === 'ArrowUp') track.scrollBy({ top: -track.clientHeight, behavior: 'smooth' });
+  });
+  window.addEventListener('popstate', function () { close(true); });
+  window.addEventListener('resize', function () { if (!feed.hidden) track.scrollTop = active * track.clientHeight; });
+
+  document.querySelectorAll('.open-feed').forEach(function (b) {
+    b.addEventListener('click', function () { open(Number(b.getAttribute('data-i')) || 0); });
+  });
+})();
+</script>
+</body>
+</html>

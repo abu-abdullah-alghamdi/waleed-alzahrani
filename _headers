@@ -1,0 +1,4 @@
+/assets/*
+  Cache-Control: public, max-age=2592000, immutable
+/og-alwaleed.jpg
+  Cache-Control: public, max-age=86400
